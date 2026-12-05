@@ -15,7 +15,7 @@ then
 else
   if [ -f /pvarki/kraftwerk-init.json ]
   then
-    if /kw_product_init init /pvarki/kraftwerk-init.json
+    if /kw_product_init init --keytype RSA /pvarki/kraftwerk-init.json
     then
       date -u +"%Y%m%dT%H%M" >/data/persistent/firstrun.done
     else

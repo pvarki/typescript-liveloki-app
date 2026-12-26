@@ -2,7 +2,7 @@
 set -e
 
 GW_IP=$(getent ahostsv4 host.docker.internal | grep RAW | awk '{ print $1 }' | head -n 1 || true)
-if [ -n "${GW_IP}" ]; then
+if [ -n "$GW_IP" ] && [ -w /etc ] && [ -w /etc/hosts ]; then
   grep -v -F -e "localmaeher" -- /etc/hosts >/etc/hosts.new || cp /etc/hosts /etc/hosts.new
   cat /etc/hosts.new >/etc/hosts
   echo "${GW_IP} localmaeher.dev.pvarki.fi mtls.localmaeher.dev.pvarki.fi" >>/etc/hosts

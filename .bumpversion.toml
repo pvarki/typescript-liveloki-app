@@ -1,5 +1,5 @@
 [tool.bumpversion]
-current_version = "1.1.3+261227"
+current_version = "1.1.4+261227"
 parse = "(?P<major>\\d+)\\.(?P<minor>\\d+)\\.(?P<patch>\\d+)\\+(?P<build>\\d+)"
 serialize = ["{major}.{minor}.{patch}+{build}"]
 search = "{current_version}"
